@@ -20,7 +20,7 @@ TODO = \
 
 _DOH = \
 	pytst/d5_HW/test_1_elemental.py\
-	${TODO}\
+#	${TODO}\
 
 DoH DOH Dot-On-Horizon:
 	pytest --runxfail --capture=no  ${_DOH} 

@@ -17,6 +17,16 @@ from .actions._debug import add_debug_logging
 @add_debug_logging
 class DefaultActions():
     def _default(self, ast):
+        self.log_overlooked_rule(ast)
+        return ast
+
+    def log_overlooked_rule(self, ast):
+        if ast is not None:
+            logger.warning("DEFAULT --none-- actions for: %s -- %r", type(ast).__name__, ast)
+        return ast
+
+    def _ToDo_(self, ast):
+        logger.info("WARNING: Found an ToDo stub: %r", ast)
         return ast
 
 class CastleActions(
