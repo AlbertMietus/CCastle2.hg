@@ -23,6 +23,7 @@ include ${TOPd}Mk/mypy.mk
 include ${TOPd}Mk/clean.mk
 include ${TOPd}Mk/build.mk
 include ${TOPd}Mk/admin.mk
+include ${TOPd}Mk/DoH.mk
 
 all:	${ALL}
 
