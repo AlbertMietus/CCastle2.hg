@@ -73,7 +73,7 @@ current-all-info:
 current-all-ds:
 	${PYTEST}  ${PYTEST_OPTIONS}  --log-cli-level=DEBUG -s ${CURRENT}
 
-check_auto:
+check-auto:
 	-@echo "Running all test concurently, may give false failutes"
 	${PYTEST} -n auto ${PYTEST_OPTIONS} pytst
 

@@ -21,10 +21,10 @@ class DefaultActions():
 
     def log_overlooked_rule(self, ast):
         if ast is not None:
-            if isinstance(ast, str):
-                logger.warning("No action for '%s':%s", ast, type(ast).__name__)
-            else:
+            if not isinstance(ast, str):
                 logger.warning("No action for: %s -- %r", type(ast).__name__, ast)
+            else: # CastleCode string will bubble up -- not overlooked
+                pass
         return ast
 
     def _ToDo_(self, ast):
