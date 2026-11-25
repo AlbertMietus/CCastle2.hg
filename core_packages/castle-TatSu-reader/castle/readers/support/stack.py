@@ -1,5 +1,7 @@
 # (C) Albert Mietus, 2026. Part of Castle/CCastle project
 
+assert False, "Apperently this file is not used"
+
 class Stack:
     def __init__(self):
         self.stack = []
