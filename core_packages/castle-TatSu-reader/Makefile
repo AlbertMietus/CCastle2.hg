@@ -20,7 +20,6 @@ TODO = \
 	pytst/d1_parse/d07_file/test_2_ns.py\
 #
 
-
 TOPd=../../
 include ${TOPd}Mk/comp.mk
 
