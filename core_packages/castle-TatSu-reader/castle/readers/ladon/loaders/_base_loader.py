@@ -44,8 +44,8 @@ class _BaseLoader():
             wrapped_src.register(e)
         return src
 
-
-class _FileLoader(_BaseLoader):
+# pyright: reportUnusedClass=false
+class _FileLoader(_BaseLoader): 
     def __init__(self, **kw):
         super().__init__(**kw)
         self._source = None # Will be set in sub-class
