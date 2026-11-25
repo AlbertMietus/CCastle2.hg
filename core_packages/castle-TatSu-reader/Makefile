@@ -7,7 +7,7 @@ PYREVERSE_PKGS = \
 #
 
 _DOH = \
-	pytst/d5_HW/test_1_elemental.py\
+	pytst/d5_HW/test_1_elemental.py::test_1_file_as_txt
 #
 LAST = \
 	pytst/d1_parse/d03_callable/test_4b_method.py \

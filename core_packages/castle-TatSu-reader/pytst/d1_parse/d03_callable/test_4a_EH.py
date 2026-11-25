@@ -21,6 +21,8 @@ def test_1_empty_EH(castle_parser):
     assert isinstance(handler.port[1], ID)  and handler.port[1]  == 'std'
     assert isinstance(handler.body, aigr.Body),  f"{handler.body=}"
     assert len(handler.body.statements) == 0, f"{handler.body.statements=}"
+    from pprint import pformat
+    logger.info(pformat(handler))
 
 
 

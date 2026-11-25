@@ -33,8 +33,8 @@ def test_1_file_as_txt():
     assert isinstance(parm, aigr.TypedParameter), f"Parameter `label` should be in the namespace, but is {parm=}"
 
     # Manually check the AIGR
-    #from pprint import pformat
-    #logger.info(pformat(eHW))
+    from pprint import pformat
+    logger.info(pformat(eHW))
 
     assert False, "more works is needed"
 

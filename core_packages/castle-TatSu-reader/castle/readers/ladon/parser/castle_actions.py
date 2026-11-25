@@ -5,7 +5,6 @@ from .actions import *
 from .actions._debug import add_debug_logging
 
 
-
 #DOC
 ## Almost all (semantics) Actions are defines in helper-classes -- which are defined in ./actions/*.py
 ## Those classes are "listed" below as base-classes.
@@ -22,7 +21,10 @@ class DefaultActions():
 
     def log_overlooked_rule(self, ast):
         if ast is not None:
-            logger.warning("DEFAULT --none-- actions for: %s -- %r", type(ast).__name__, ast)
+            if isinstance(ast, str):
+                logger.warning("No action for '%s':%s", ast, type(ast).__name__)
+            else:
+                logger.warning("No action for: %s -- %r", type(ast).__name__, ast)
         return ast
 
     def _ToDo_(self, ast):
