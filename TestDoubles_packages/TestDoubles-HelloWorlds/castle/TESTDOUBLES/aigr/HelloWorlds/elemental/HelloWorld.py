@@ -17,30 +17,30 @@ from castle.aigr.tools.scaffolding import ScaffolderNameSpace, ScaffolderCallabl
 
 ALL = ["Hello_World"]
 
-#Hello_World = Source_NS(ID('HelloWorld'), source="elemental/HelloWorld.Castle") # XXX ToDo: use path -- change DIR STRUCT in Testdoubles_out()
-Hello_World = Source_NS(ID('HelloWorld'), source="HelloWorld.Castle")
+#Hello_World = Source_NS(ID.Def('HelloWorld'), source="elemental/HelloWorld.Castle") # XXX ToDo: use path -- change DIR STRUCT in Testdoubles_out()
+Hello_World = Source_NS(ID.Def('HelloWorld'), source="HelloWorld.Castle")
 wrapped_HW = ScaffolderNameSpace(Hello_World)
 
 #@impliciet(Main) ..
 #implement Elemental_HelloWorld ...
-__impliciet_Main_Elemental_HelloWorld = ComponentInterface(ID('Elemental_HelloWorld'), ports=[]) #ToDo: 1based_on=lib/..
+__impliciet_Main_Elemental_HelloWorld = ComponentInterface(ID.Def('Elemental_HelloWorld'), ports=[]) #ToDo: 1based_on=lib/..
 
 wrapped_HW.register(__impliciet_Main_Elemental_HelloWorld, asName="__impliciet_Main_Elemental_HelloWorld")
 
 
 #implement Elemental_HelloWorld
 #{
-Elemental_HelloWorld = ComponentImplementation(ID('Elemental_HelloWorld'), outer_ns=Hello_World, interface=__impliciet_Main_Elemental_HelloWorld)
+Elemental_HelloWorld = ComponentImplementation(ID.Def('Elemental_HelloWorld'), outer_ns=Hello_World, interface=__impliciet_Main_Elemental_HelloWorld)
 wrapped_E_HW = ScaffolderComponentImplementation(Elemental_HelloWorld)
 
 #HelloWorld(label:string)
 #{
 #   print("Hello {label} World")
 #}
-HelloWorld = Method(ID('HelloWorld', context=aigr.names.Def()),
+HelloWorld = Method(ID.Def('HelloWorld'),
                     returns=None,
                     outer_ns=Elemental_HelloWorld,
-                    parameters=(aigr.TypedParameter(name=ID('label'), type=aigr.types.string),),
+                    parameters=(aigr.TypedParameter(name=ID.Def('label'), type=aigr.types.string),),
                     body=aigr.Body(statements=[
                         aigr.VoidCall(
                             aigr.Call(callable=ID('print'),
