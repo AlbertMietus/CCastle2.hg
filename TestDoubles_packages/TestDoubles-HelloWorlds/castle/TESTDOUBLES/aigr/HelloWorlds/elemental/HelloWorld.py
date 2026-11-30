@@ -66,9 +66,14 @@ invoke = EventHandler(mangle_event_handler(protocol='std', event='invoke', port=
                       port=ID('std',     context=aigr.Ref()),
                       outer_ns=Elemental_HelloWorld,
                       body=aigr.Body(statements=[
-                          aigr.VoidCall(
-                              aigr.Call(callable=ID('self.HelloWorld', context=aigr.Ref(reference=HelloWorld)),
-                                            arguments=(aigr.Constant(value="Elemental"),)))])) # XXX TODO aigr.Argument
+                          aigr.VoidCall(call=
+                              aigr.Call(
+                                  callable=aigr.Part(
+                                      base=ID('self', context=Elemental_HelloWorld),
+                                      attribute=ID('HelloWorld', context=HelloWorld)),
+                                  arguments=(aigr.Constant(value="Elemental"),) # XXX TODO aigr.Argument
+                                  ))
+                              ])) 
 wrapped_E_HW.register(invoke) # XXX
 
 
@@ -81,3 +86,5 @@ if __name__ == '__main__':                                                 # pra
     print("Elemental_HelloWorld (CompImp) =\n", Elemental_HelloWorld)      # pragma: no cover
     print("HelloWorld (Method) =\n", HelloWorld)                           # pragma: no cover
     print("invoke (Event) =\n", invoke)                                    # pragma: no cover
+
+    
