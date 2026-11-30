@@ -64,6 +64,7 @@ class Components():
 
         handler = aigr.EventHandler(mangle_event_handler(protocol=protocol, event=event, port=port), # mangle now handled QualID/ID/str
                                     returns=ast.returns, # XXX convert to type?
+                                    parameters=() if (ast.parameters is None) else ast.parameters,
                                     protocol=protocol, event=event, port=port,
                                     # outer_ns= self.current_ns,
                                     body=ast.body)
@@ -72,7 +73,7 @@ class Components():
     def method(self, ast):
         meth = aigr.Method(ast.name,
                            returns=ast.returns, # XXX convert to type?
-                           parameters=() if ast.parameters is None else ast.parameters,
+                           parameters=() if (ast.parameters is None) else ast.parameters,
                            body=ast.body)
         return self._callable(meth, ast)
 

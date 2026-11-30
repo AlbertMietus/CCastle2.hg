@@ -50,7 +50,7 @@ local_function  =
     |  _ToDo_ ; # or method/comp_function/
 
 method =
-    name:ID parameters:typedParameterTuple [ RETURNS returns:typeID ]
+    name:nameID parameters:typedParameterTuple [ RETURNS returns:typeID ]
     docstring:docstring
     body:body
     ;
