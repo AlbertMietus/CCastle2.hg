@@ -25,8 +25,12 @@ def call2_HelloWord(elemental):
 
 
 def test_1_selfCall(call2_HelloWord):
-    name = call2_HelloWord.callable
-    # The asserts are a bit "dubble up" -- but increments helps in debuging
-    assert 'self' in name
-    assert 'self.' in name
-    assert name.startswith("self."), f"Calling {name=} should be a calling self -- {call2_HelloWord=}"
+    callable = call2_HelloWord.callable # XXX now a Part
+
+    isinstance(callable, (aigr.ID, aigr.Part)) # Generic
+    isinstance(callable, aigr.Part)            # Here
+
+    assert isinstance(callable.base, aigr.ID) and callable.base == 'self'
+    assert isinstance(callable.attribute, aigr.ID) and callable.attribute == 'HelloWorld'
+
+

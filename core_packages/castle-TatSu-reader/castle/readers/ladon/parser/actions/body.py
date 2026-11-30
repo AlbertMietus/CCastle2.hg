@@ -12,7 +12,8 @@ class Body():
         statements = [] if not isinstance(ast, list) else ast # Hack, for when there are no statements
         return aigr.Body(statements=statements)
     def stat_voidcall(self, ast):
-        name = ast.longname[0] if len(ast.longname) == 1 else ast.longname
+        assert isinstance(ast.longname, (aigr.ID, aigr.Part))
+        name = ast.longname
         args = ast.args if ast.args is not None else []
         callable = aigr.Call(callable=name, arguments=args)
         return aigr.VoidCall(callable)

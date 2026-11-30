@@ -1,6 +1,6 @@
 # (C) Albert Mietus, 2026. Part of Castle/CCastle project
 
-"""The ``Ladon`z module contains a Castle-reader: to read, parse, and emit the AIGR of some CastleCode.
+"""The ``ladon`` module contains a Castle-reader: to read, parse, and emit the AIGR of some CastleCode.
 
    Ladon is a mythical (Greek) dragon, guarding the golden apples in the Garden of the Hesperides. [Source: https://en.wikipedia.org/wiki/Ladon_(mythology)].
 

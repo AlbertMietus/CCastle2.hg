@@ -26,23 +26,26 @@ class _BaseLoader():
         self._source:PTH.Optional[Path]
 
     def parse(self, *, _startsymbol=None, **kw) -> Source_NS:
+        """Parse the loaded Castle source and return it as an AIGR-tree in a SourceNS"""
         raise NotImplementedError("Implement in a subclass, using `self._parseStream()`""")
 
     def _parseStream(self, in_stream:PTH.TextIO, _startsymbol, name=None) -> Source_NS:
+        """The generic core of the parser; called my sub-class.parse(). Read the text can do parse"""
         name = ID(name) if name else ID(str(self._source)) # None becomes 'None'
         txt=in_stream.read()
         ast = self.parser.parse(txt, _startsymbol)
         return self._make_Source_NS(ast, name=name)
 
-    def _make_Source_NS(self, ast:FileNS, name:ID):
+    def _make_Source_NS(self, ast:FileNS, name:ID) -> Source_NS:
+        #Helper function for _parseStream
         src = Source_NS(name, source=self._source)
         wrapped_src = ScaffolderNameSpace(src)
         for e in ScaffolderFileNS(ast):
             wrapped_src.register(e)
         return src
 
-
-class _FileLoader(_BaseLoader):
+# pyright: reportUnusedClass=false
+class _FileLoader(_BaseLoader): 
     def __init__(self, **kw):
         super().__init__(**kw)
         self._source = None # Will be set in sub-class

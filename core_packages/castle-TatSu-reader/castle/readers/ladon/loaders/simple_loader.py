@@ -8,13 +8,14 @@ import importlib
 from ._base_loader import _FileLoader
 
 class SimpleFileLoader(_FileLoader):
+    """Load a Castle-source by specifying the path"""
     def __init__(self, file:PTH.Optional[Path], **kw):
         if not isinstance(file, Path): file= Path(str(file))
         super().__init__(**kw)
         self._source = file
 
 class PyModuleLoader(_FileLoader):
-    """Load a Castlefile, which is distributed in a pythonPackae"""
+    """Load a Castle source, that is distributed in a python Package (mostly for developers)"""
     def __init__(self, module:str, file:str, **kw):
         super().__init__(**kw)
         mod = importlib.import_module(module)

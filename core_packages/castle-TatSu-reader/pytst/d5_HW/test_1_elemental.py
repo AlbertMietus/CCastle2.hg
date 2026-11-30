@@ -36,6 +36,8 @@ def test_1_file_as_txt():
     from pprint import pformat
     logger.info(pformat(eHW))
 
+    assert False, "more works is needed"
+
 
 def verify_namespace_have_outer_ns(dottedNames: tuple[str, ...], wrapped_top: ScaffolderNameSpace)->None:
     for name in (name for name in dottedNames if isinstance(name, aigr.NamedSpace)):

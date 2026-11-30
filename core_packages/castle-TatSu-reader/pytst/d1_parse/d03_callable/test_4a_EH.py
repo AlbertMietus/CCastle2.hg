@@ -3,7 +3,7 @@ import logging; logger = logging.getLogger(__name__)
 import pytest
 
 from castle import aigr
-from castle.aigr import ID
+from castle.aigr import ID, Part
 
 from . import *
 
@@ -13,14 +13,25 @@ def test_1_empty_EH(castle_parser):
     logger.debug(f"{txt=} ==> {handler=}")
 
     assert isinstance(handler, aigr.EventHandler)
+
     assert handler.name == 'std_invoke__std'
+
     assert isinstance(handler.protocol, ID) and handler.protocol == 'std'
     assert isinstance(handler.event, ID)    and handler.event    == 'invoke'
-    assert len(handler.port) == 2
-    assert isinstance(handler.port[0], ID)  and handler.port[0]  == 'self'
-    assert isinstance(handler.port[1], ID)  and handler.port[1]  == 'std'
+
+    port = handler.port
+    assert isinstance(port, (ID, Part))
+    if isinstance(port, Part):
+        assert isinstance(port.base, ID) and port.base == 'self'
+        assert isinstance(port.attribute, ID) and port.attribute == 'std'
+    else:
+        assert False, f"Not supported now: {port=}" 
+
+
     assert isinstance(handler.body, aigr.Body),  f"{handler.body=}"
     assert len(handler.body.statements) == 0, f"{handler.body.statements=}"
+    from pprint import pformat
+    logger.info(pformat(handler))
 
 
 

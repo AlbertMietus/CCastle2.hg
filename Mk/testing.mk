@@ -1,4 +1,4 @@
-# (C) Albert Mietus, 2025. Part of Castle/CCastle project
+# (C) Albert Mietus, 2026. Part of Castle/CCastle project
 
 PYTEST= pytest
 #PYTEST_OPTIONS=-rxXsfE -q
@@ -72,3 +72,9 @@ current-all-info:
 	${PYTEST}  ${PYTEST_OPTIONS}  --log-cli-level=INFO -s ${CURRENT}
 current-all-ds:
 	${PYTEST}  ${PYTEST_OPTIONS}  --log-cli-level=DEBUG -s ${CURRENT}
+
+check-auto:
+	-@echo "Running all test concurently, may give false failutes"
+	${PYTEST} -n auto ${PYTEST_OPTIONS} pytst
+
+

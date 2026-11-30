@@ -50,7 +50,7 @@ local_function  =
     |  _ToDo_ ; # or method/comp_function/
 
 method =
-    name:ID parameters:typedParameterTuple [ RETURNS returns:typeID ]
+    name:nameID parameters:typedParameterTuple [ RETURNS returns:typeID ]
     docstring:docstring
     body:body
     ;
@@ -63,8 +63,8 @@ _debug_callable = # Only for development work
 
 
 proto_or_typeID = typeID  ;
-handlerID       = qualRef ;
-portID          = qualRef ;
+handlerID       = namePath ;
+portID          = namePath ;
 
 
 

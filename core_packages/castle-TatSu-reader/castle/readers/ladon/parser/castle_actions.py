@@ -5,7 +5,6 @@ from .actions import *
 from .actions._debug import add_debug_logging
 
 
-
 #DOC
 ## Almost all (semantics) Actions are defines in helper-classes -- which are defined in ./actions/*.py
 ## Those classes are "listed" below as base-classes.
@@ -17,6 +16,19 @@ from .actions._debug import add_debug_logging
 @add_debug_logging
 class DefaultActions():
     def _default(self, ast):
+        self.log_overlooked_rule(ast)
+        return ast
+
+    def log_overlooked_rule(self, ast):
+        if ast is not None:
+            if not isinstance(ast, str):
+                logger.warning("No action for: %s -- %r", type(ast).__name__, ast)
+            else: # CastleCode string will bubble up -- not overlooked
+                pass
+        return ast
+
+    def _ToDo_(self, ast):
+        logger.info("WARNING: Found an ToDo stub: %r", ast)
         return ast
 
 class CastleActions(

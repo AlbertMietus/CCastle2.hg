@@ -85,16 +85,16 @@ class ScaffolderNameSpace(ScaffolderNode, MRO_Dispatch_Mixin):
     def list_names(self) -> tuple[ID, ...]:
         return tuple( PTH.cast(aigr.namespaces._NameSpace, self.node)._ns.keys())
 
-    def search_qualNames(self ) -> tuple[QualID, ...]:
+    def search_qualNames(self ) -> tuple[QualID, ...]:                              #XXX RENAME 2: list_qualNames
         """Return all names in this namespace recursively, as QualIDs -- also see: search_dottedNames"""
         return self._search_recursively(_prefix=None)
 
-    def search_dottedNames(self) -> tuple[str, ...]:
+    def search_dottedNames(self) -> tuple[str, ...]:                                 #XXX RENAME 2: list_dottedNames
         """Return all names in this namespace recursively, as dottedNames -- also see: search_qualNames"""
         quals = self._search_recursively(_prefix=None)
         return tuple(['.'.join(name) for name in quals])
 
-    def _search_recursively(self, *, _prefix: PTH.Optional[QualID]=None, ) ->tuple[QualID, ...]:
+    def _search_recursively(self, *, _prefix: PTH.Optional[QualID]=None, ) ->tuple[QualID, ...]: #XXX RENAME 2: _list_recursively
         prefix = _prefix or []
         result: list[QualID] = []
         for name, node in PTH.cast(aigr.namespaces._NameSpace, self.node)._ns.items():

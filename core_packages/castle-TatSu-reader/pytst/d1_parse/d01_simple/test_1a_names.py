@@ -6,8 +6,7 @@ from castle import aigr
 
 from . import *
 
-
-def test_1_aName_as_ID_is_aName(castle_parser):
+def test_1_aName_parsed_as_ID_becomes_str(castle_parser):
     txt="aName"
     name = castle_parser(txt, start='ID')
     logger.debug(f"{txt=} ==> {name=} -- {type(name)=}")
@@ -15,39 +14,57 @@ def test_1_aName_as_ID_is_aName(castle_parser):
     assert isinstance(name, str)
     assert name == txt
 
-
-def test_2_shortName_as_qualRef_is_IDlist(castle_parser):
+def test_2a_shortName_parsed_as_nameID_becomes_ID(castle_parser):
     txt="shortName"
-    IDlist = castle_parser(txt, start='qualRef')
-    logger.debug(f"{txt=} ==> {IDlist=}")
+    name = castle_parser(txt, start='nameID')
+    logger.debug(f"{txt=} ==> {name=}")
+    verify_ID(name, txt)
 
-    verify_ID_list(IDlist, txt.split('.'))
+def test_2b_shortName_parsed_as_namePath_becomes_ID(castle_parser):
+    txt="shortName"
+    name = castle_parser(txt, start='namePath')
+    logger.debug(f"{txt=} ==> {name=}")
+    verify_ID(name, txt)
 
 
-def test_3a_dottedName_as_qualRef_is_IDlist(castle_parser):
+def test_3a_dottedName_parsed_as_namePath_becomes_Part(castle_parser):
     txt="dotted.name"
-    IDlist = castle_parser(txt, start='qualRef')
-    logger.debug(f"{txt=} ==> {IDlist=}")
-    verify_ID_list(IDlist, txt.split('.'))
+    Part = castle_parser(txt, start='namePath')
+    logger.debug(f"{txt=} ==> {Part=}")
+    verify_ID_list(Part, txt)
 
-def test_3b_dottedName_as_qualRef_is_IDlist(castle_parser):
+def test_3b_dottedName_parsed_as_namePath_becomes_Part(castle_parser):
     txt="self.name"
-    IDlist = castle_parser(txt, start='qualRef')
-    logger.debug(f"{txt=} ==> {IDlist=}")
-    verify_ID_list(IDlist, txt.split('.'))
+    Part = castle_parser(txt, start='namePath')
+    logger.debug(f"{txt=} ==> {Part=}")
+    verify_ID_list(Part, txt)
 
-def test_3c_selfDotted_as_qualRef_is_IDlist(castle_parser):
+
+def test_4_selfDotted_parsed_as_namePath_becomes_Part(castle_parser):
     txt=".name"
-    IDlist = castle_parser(txt, start='qualRef')
-    logger.debug(f"{txt=} ==> {IDlist=} -- {type(IDlist)=}")
-    verify_ID_list(IDlist, "self.name".split('.'))
+    Part = castle_parser(txt, start='namePath')
+    logger.debug(f"{txt=} ==> {Part=} -- {type(Part)=}")
+    verify_ID_list(Part, "self.name")
+
+
+
+@pytest.mark.xfail(reason="aigr.Part() can handle only 2 parts. Design ID-Path oid first")
+def test_99_LongdottedName_parsed_as_namePath_becomes_Part(castle_parser):
+    txt="foo.qaz.bar"
+    Part = castle_parser(txt, start='namePath')
+    logger.debug(f"{txt=} ==> {Part=}")
+    verify_ID_list(Part, txt)
 
 
 
 
-def verify_ID_list(IDlist, names):
-    assert isinstance(IDlist, list),       f"Expecting a list, got: {type(IDlist)=} :: {IDlist}"
-    assert len(IDlist) is len(names),      f"Not the same number of IDs/names: {IDlist} {names}"
-    for i, name in enumerate(IDlist):
-        assert isinstance(name, aigr.ID),  f"part {i} is not an ID: {name}"
-        assert name == names[i],           f"part {i} is wrong name {name=} != {names[i]=} -- {names}"
+def verify_ID(name, txt):
+    assert isinstance(name, aigr.ID), f"Expecting an ID, got: {type(name)=} :: {name}"
+    assert str(name) == txt
+
+def verify_ID_list(part, dottedName):
+    assert isinstance(part, aigr.Part),       f"Expecting a Part, got: {type(part)=} :: {part}"
+    names = dottedName.split('.')
+    assert len(names) == 2,               "Now, aigr.Part can handle on 2 parts, and we dont test longer dottedNames"
+    verify_ID(part.base, names[0])
+    verify_ID(part.attribute, names[1])

@@ -26,8 +26,21 @@ class Call(_call):
 class Part(_call):
     """A `Part` is like 'a.b' (attribute) or `a[1]` (index). It's illegal to use both 'attribute' and 'index' together.
 
-    It's a `_call` as the compiler will call a method (of 'base') to calculate the result-- so it (like an operator too
-    """
+       .. warning:: XXX ToDo ImproveIdeas
+
+          * It was/is moduled as a _call (see below), but that is strange. It now feels more like an ID; or someting in names.py
+            - OLD : It's a `_call` as the compiler will call a method (on 'base') to calculate the result
+
+          * It was not really used, only in 1 TestDouble (theSieve). Not in HelloWorld; where ``ID(`self.HelloWorld')`` is used
+          * Having both attribute xor index is strange, AND no option to extent (like for "->", or whatever
+          * Way only 2 parts. How about `foo.qaz.bar`?
+            - Will that become `Part(Part(foo, qaz), bar)`, or  `Part(foo, Part(qaz, bar))`.
+            - Possible we need to module is as a path/list, like _expression(); especially `Compare`
+          * Have a aux baseclass (part_base), with aux-subclases: AttrPart, IndexPart, ... SlicePart, ArrowPart -- extendable
+            - Part can become ID-Path, with a base and a sequence of part_base'es
+
+        That is all future work. Now I focus on elemental-HelloWorld::
+        The Tatsu-parser and the RPY-writer can work with the currentt 2-level-Part"""
 
     base      : PTH.Optional[AIGR]          # Usually an ID, but can be a ref/pointer, return-value etc
     _: KW_ONLY
