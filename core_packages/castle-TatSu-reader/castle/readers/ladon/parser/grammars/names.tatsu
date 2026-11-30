@@ -3,10 +3,11 @@
 
 
 nameID      = ID                           ;
-nameRef     = ID                           ;
 typeID      = ID                           ;
-qualRef     = [ auto_self ] '.'.{nameRef}+ ;
+namePath     = [ auto_self ] '.'.{nameRef}+  ; # XX also : []. Possible also slice, "->", whatever ..
 
 auto_self   =  @:`self` '.'                ;
+nameRef     = ID                           ;
+
 ID          = /[a-zA-Z_][a-zA-Z0-9_]*/     ;
 

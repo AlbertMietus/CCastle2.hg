@@ -63,8 +63,8 @@ _debug_callable = # Only for development work
 
 
 proto_or_typeID = typeID  ;
-handlerID       = qualRef ;
-portID          = qualRef ;
+handlerID       = namePath ;
+portID          = namePath ;
 
 
 
