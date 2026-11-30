@@ -71,5 +71,5 @@ def test_99_DottedCall(castle_parser):
 
     assert isinstance(got, aigr.VoidCall) and isinstance(got.call, aigr.Call)
     callable = got.call.callable
-    assert isinstance(callable, (tuple, list)) and len(callable) == 2
-    assert callable[0] == 'dotted' and callable[1] == 'call'
+    assert isinstance(callable, aigr.Part)
+    assert callable.base == 'dotted' and callable.attribute == 'call' # GAM: is that right?

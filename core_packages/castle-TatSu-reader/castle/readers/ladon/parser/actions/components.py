@@ -53,11 +53,11 @@ class Components():
         return dir
 
     def event_handler(self, ast):     #---- TODO: event-handler via port + protocol
-        if len(ast.event)==2:
-            protocol, event = ast.event[0], ast.event[1]
-        elif len(ast.event)==1:
+        if isinstance(ast.event, aigr.Part):
+            protocol, event = ast.event.base, ast.event.attribute      # XXX
+        elif isinstance(ast.event, aigr.ID):
+            protocol, event = "XXX", ast.event
             assert False, "Need ComponentInterface to find proto via port"
-            protocol, event = 'XXX_PROTO_VIA_PORT', ast.event[0]
         else:
             assert False, "event-qualRef of more as 2 parst not yet supported: {ast.event}"
         port = ast.port
