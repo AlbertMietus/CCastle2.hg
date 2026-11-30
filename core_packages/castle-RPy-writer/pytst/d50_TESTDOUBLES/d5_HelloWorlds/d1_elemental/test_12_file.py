@@ -1,6 +1,6 @@
 # (C) Albert Mietus, 2025. Part of Castle/CCastle project
 
-"""Render (the elemental verion of) HelloWorld to text, and save it into a RPy file"""
+"""Render (the elemental version of) HelloWorld to text, and save it into a RPy file"""
 
 import logging; logger = logging.getLogger(__name__)
 import typing as PTH                                                                                  # Python TypeHints

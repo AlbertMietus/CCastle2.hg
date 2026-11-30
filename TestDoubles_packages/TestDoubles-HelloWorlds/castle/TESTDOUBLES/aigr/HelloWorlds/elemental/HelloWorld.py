@@ -33,9 +33,9 @@ wrapped_HW.register(__impliciet_Main_Elemental_HelloWorld, asName="__impliciet_M
 Elemental_HelloWorld = ComponentImplementation(ID('Elemental_HelloWorld'), outer_ns=Hello_World, interface=__impliciet_Main_Elemental_HelloWorld)
 wrapped_E_HW = ScaffolderComponentImplementation(Elemental_HelloWorld)
 
-#HelloWorld(label:string)
+#HelloWorld(label :string)
 #{
-#   print("Hello {label} World")
+#   print("Hello {label} World");
 #}
 HelloWorld = Method(ID('HelloWorld', context=aigr.names.Def()),
                     returns=None,
@@ -57,7 +57,7 @@ ScaffolderCallable(HelloWorld).auto_register()              # parameters
 wrapped_E_HW.register(HelloWorld)                           # NamedNode
 
 
-#invoke() on self.std {
+#std.invoke() on self.std {
 #   .HelloWorld("Elemental")
 #}
 invoke = EventHandler(mangle_event_handler(protocol='std', event='invoke', port='std'),
