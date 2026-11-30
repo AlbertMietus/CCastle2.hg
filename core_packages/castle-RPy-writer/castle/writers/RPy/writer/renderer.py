@@ -292,12 +292,22 @@ class Renderer(Visitor):
         return retval
 
 
-    def visit_ID(self, node)							 ->  TextBlock: # GAM: This ID can be the name of a called _callable
+    def visit_ID(self, node) ->  str: #Not a block!        # GAM: This ID can be the name of a called _callable
         if isinstance(node.context, aigr.Ref) and node.context.reference != None:
             return self.idref.portray(node)
         # Any other .context has no effect
         txt = str(node)
         logger.debug("visit_ID: %s, Simply render as str: >>%s<<", node, txt)
+        return txt
+
+    def visit_Part(self, node) ->str: # Not a block!
+        txt = self.visit(node.base)
+        if node.attribute:
+            txt += "."
+            txt += str(self.visit(node.attribute))
+        elif node.index:
+            txt += "[" + self.visit(node.index) + "]"
+        else: assert False
         return txt
 
     def visit_RPy_unit(self, node)						 ->  TextBlock:

@@ -28,6 +28,15 @@ TODO = \
 	pytst/d50_TESTDOUBLES/d5_HelloWorlds/d2_credible/\
 #
 
+## The generated files for elemental-HelloWorld are stored in `eHW_dir`
+eHW_dir = TestDoubles/HelloWorlds/elemental/__out/
+eHW_exe = ${eHW_dir}main_HW
+eHW:
+	ls -l ${eHW_dir}
+	pytest pytst/d50_TESTDOUBLES/d5_HelloWorlds/d1_elemental/test_12_file.py pytst/d50_TESTDOUBLES/d5_HelloWorlds/d1_elemental/test_13_translate.py
+	ls -l ${eHW_dir}
+	@echo "run the generated exe:"
+	./${eHW_exe}
 
 HW_elemental = TestDoubles/HelloWorlds/elemental
 HW_credible  = TestDoubles/HelloWorlds/credible/
