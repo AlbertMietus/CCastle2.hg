@@ -71,7 +71,7 @@ invoke = EventHandler(mangle_event_handler(protocol='std', event='invoke', port=
                                   callable=aigr.Part(
                                       base=ID('self', context=Elemental_HelloWorld),
                                       attribute=ID('HelloWorld', context=HelloWorld)),
-                                  arguments=(aigr.Constant(value="Elemental"),) # XXX TODO aigr.Argument
+                                  arguments=(aigr.Argument(value=aigr.fString(value="Elemental")),)
                                   ))
                               ])) 
 wrapped_E_HW.register(invoke) # XXX
