@@ -26,7 +26,7 @@ class CC_Elemental_HelloWorld(buildin.CC_B_Component):
     def std_invoke__std(self, pos, named):
 
 
-        self.HelloWorld('''Elemental''')
+        self.HelloWorld("Elemental")
 \n\n"""
 
 
