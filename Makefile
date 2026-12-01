@@ -5,8 +5,9 @@ default: sub-build
 
 SUBS =\
 	base_packages/			\
-	TestDoubles_packages/	\
 	core_packages/			\
+	devTools_packages/		\
+	TestDoubles_packages/	\
 #
 
 
